@@ -38,17 +38,18 @@
       <label>Tên hiển thị <input id="name" maxlength="30" placeholder="Ví dụ: Mẹ"></label>
 
       <h2>Lịch chung cả nhà</h2>
-      <p id="sync-status" class="hint"></p>
       <label>Dán link mời <input id="invite" autocomplete="off" placeholder="Link người nhà gửi cho bạn"></label>
       <button id="join" type="button">Tham gia</button>
       <details>
         <summary>Thiết lập lần đầu (người quản lý)</summary>
         <label>Đường dẫn Apps Script <input id="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
-        <label>Mã gia đình <input id="code" autocomplete="off"></label>
+        <label>Mã gia đình <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <p class="hint">Chép đúng giá trị FAMILY_CODE trong Apps Script (do hàm setup tạo ra).</p>
         <button id="save-sync" type="button">Lưu và đồng bộ</button>
         <button id="copy-invite" type="button">Sao chép link mời</button>
       </details>
       <button id="sync-now" type="button">Đồng bộ ngay</button>
+      <p id="sync-status" class="hint" role="status"></p>
 
       <h2>Nhắc lịch</h2>
       <p class="hint">App chỉ tự nhắc được khi đang mở. Muốn được nhắc cả khi đã đóng app, mở sự kiện rồi chọn “Thêm vào lịch điện thoại”.</p>

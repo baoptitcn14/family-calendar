@@ -29,6 +29,6 @@ export async function pushAndPull({ url, code }, events) {
   const response = await fetch(url, { method: 'POST', body: JSON.stringify({ code, events }) });
   if (!response.ok) throw new Error(`Máy chủ trả về lỗi ${response.status}`);
   const data = await response.json();
-  if (!data.ok) throw new Error(data.error === 'wrong_code' ? 'Sai mã gia đình' : 'Máy chủ từ chối yêu cầu');
+  if (!data.ok) throw new Error(data.error === 'wrong_code' ? 'Sai mã gia đình (xem FAMILY_CODE trong Apps Script)' : 'Máy chủ từ chối yêu cầu');
   return data.events;
 }

@@ -17,6 +17,7 @@ let view = 'month';
 let editing = null;
 let syncing = false;
 let syncAgain = false;
+let announce = false;
 let lastSync = '';
 
 function el(tag, props = {}, ...children) {
@@ -231,16 +232,24 @@ async function sync() {
   }
   syncing = false;
   if (!$('editor').open && !(view === 'settings' && document.activeElement?.tagName === 'INPUT')) render();
-  if (syncAgain) { syncAgain = false; sync(); }
+  if (syncAgain) { syncAgain = false; sync(); return; }
+  if (announce) { announce = false; toast(lastSync); }
+}
+
+// Người dùng tự bấm thì luôn báo kết quả ngay trên màn hình.
+function syncNow() {
+  announce = true;
+  lastSync = 'Đang đồng bộ…';
+  toast(lastSync);
+  render();
+  return sync();
 }
 
 function connect(url, code) {
   if (!isValidUrl(url) || !code) return toast('Đường dẫn hoặc mã gia đình chưa đúng.');
   settings = { ...settings, url, code };
   saveSettings(settings);
-  lastSync = 'Đang đồng bộ…';
-  render();
-  return sync();
+  return syncNow();
 }
 
 function join(text) {
@@ -253,7 +262,7 @@ function join(text) {
 
 $('join').onclick = () => join($('invite').value.trim());
 $('save-sync').onclick = () => connect($('url').value.trim(), $('code').value.trim());
-$('sync-now').onclick = () => (settings.url ? sync() : toast('Chưa kết nối lịch chung.'));
+$('sync-now').onclick = () => (settings.url ? syncNow() : toast('Chưa kết nối lịch chung.'));
 $('copy-invite').onclick = async () => {
   if (!settings.url) return toast('Hãy lưu đường dẫn và mã gia đình trước.');
   const link = makeInvite(location.href, settings);
