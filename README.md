@@ -8,7 +8,7 @@ Web app (PWA) chạy trên iPhone và Android, không qua App Store hay CH Play.
 - Sự kiện lặp lại theo tuần, tháng, năm, cả theo âm lịch (ngày giỗ, mùng 1, rằm)
 - Sự kiện mặc định **cả nhà cùng thấy**; bỏ chọn thì chỉ lưu trên máy người tạo
 - Mở được khi mất mạng
-- Nhắc lịch khi app đang mở; nút **Thêm vào lịch điện thoại** (file `.ics`) để được nhắc cả khi đã đóng app
+- Nhắc lịch khi app đang mở; nút **Lưu và thêm vào lịch điện thoại** (file `.ics`) để được nhắc cả khi đã đóng app
 
 ## Cài đặt (người quản lý làm một lần)
 

@@ -172,7 +172,6 @@ function openEditor(ev) {
   field('shared').checked = ev ? ev.visibility === 'public' : true;
   $('author').textContent = ev?.author ? `Tạo bởi ${ev.author}` : '';
   $('delete').hidden = !ev;
-  $('export').hidden = !ev;
   updateFields();
   $('editor').showModal();
   form.scrollTop = 0;
@@ -185,13 +184,14 @@ function commit(next) {
   sync();
 }
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const title = field('title').value.trim();
-  if (!title) return;
+// Lưu form và trả về sự kiện vừa lưu, hoặc null nếu còn thiếu thông tin.
+function saveForm() {
+  field('title').value = field('title').value.trim();
+  if (!form.reportValidity()) return null;
+  const title = field('title').value;
   const repeat = field('repeat').value;
   const lunar = repeat.startsWith('lunar');
-  commit(upsert(events, {
+  const next = upsert(events, {
     id: editing?.id,
     title,
     repeat,
@@ -203,8 +203,15 @@ form.addEventListener('submit', (e) => {
     note: field('note').value.trim(),
     visibility: field('shared').checked ? 'public' : 'private',
     author: editing?.author || settings.name,
-  }));
+  });
+  commit(next);
   $('editor').close();
+  return next.at(-1);
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  saveForm();
 });
 
 form.addEventListener('input', updateFields);
@@ -216,7 +223,9 @@ $('delete').onclick = () => {
   $('editor').close();
 };
 $('export').onclick = () => {
-  const blob = new Blob([toIcs(editing, isoOf(new Date()))], { type: 'text/calendar;charset=utf-8' });
+  const saved = saveForm();
+  if (!saved) return;
+  const blob = new Blob([toIcs(saved, isoOf(new Date()))], { type: 'text/calendar;charset=utf-8' });
   const link = el('a', { href: URL.createObjectURL(blob), download: 'su-kien.ics' });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
