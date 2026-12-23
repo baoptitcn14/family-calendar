@@ -11,6 +11,11 @@ const HORIZON = {
   'lunar-yearly': [3900, 10],
 };
 
+// Lặp theo dương lịch thì để điện thoại tự lặp. Âm lịch không có quy tắc chung nên phải ghi từng năm;
+// 29/2 cũng vậy vì năm thường app tính vào 28/2.
+const RULES = { weekly: 'FREQ=WEEKLY', monthly: 'FREQ=MONTHLY', yearly: 'FREQ=YEARLY' };
+const ruleFor = (ev) => (ev.repeat === 'yearly' && ev.date.endsWith('-02-29') ? undefined : RULES[ev.repeat]);
+
 const escapeText = (s) =>
   String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
@@ -18,12 +23,13 @@ const duration = (minutes) => `${minutes < 0 ? '-' : ''}PT${Math.abs(minutes)}M`
 
 export function toIcs(ev, fromIso, now = new Date()) {
   const [days, limit] = HORIZON[ev.repeat];
+  const rule = ruleFor(ev);
   const from = ev.repeat === 'none' ? ev.date : fromIso;
   const compact = (iso) => iso.replace(/-/g, '');
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//family-calendar//VI'];
 
-  for (const iso of occurrences(ev, from, days, limit)) {
+  for (const iso of occurrences(ev, from, days, rule ? 1 : limit)) {
     lines.push('BEGIN:VEVENT', `UID:${ev.id}-${compact(iso)}@family-calendar`, `DTSTAMP:${stamp}`);
     if (ev.time) {
       const [h, m] = ev.time.split(':').map(Number);
@@ -31,6 +37,7 @@ export function toIcs(ev, fromIso, now = new Date()) {
     } else {
       lines.push(`DTSTART;VALUE=DATE:${compact(iso)}`, `DTEND;VALUE=DATE:${compact(addDays(iso, 1))}`);
     }
+    if (rule) lines.push(`RRULE:${rule}`);
     lines.push(`SUMMARY:${escapeText(ev.title)}`);
     if (ev.note) lines.push(`DESCRIPTION:${escapeText(ev.note)}`);
     if (ev.remind !== null && ev.remind !== undefined) {

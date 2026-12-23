@@ -149,3 +149,14 @@ test('doiMa thay mã cũ bằng mã dài mới', () => {
   context.doiMa();
   assert.match(saved.FAMILY_CODE, /^[0-9a-f]{20}$/);
 });
+
+test('file .ics lặp dương lịch chỉ có một sự kiện tự lặp', () => {
+  const make = (repeat, date) => toIcs({ id: 's', title: 'Sinh nhật', repeat, date, remind: 1440 }, '2026-12-23');
+  const yearly = make('yearly', '2015-12-28');
+  assert.equal(yearly.match(/BEGIN:VEVENT/g).length, 1);
+  assert.match(yearly, /DTSTART;VALUE=DATE:20261228\r\n/);
+  assert.match(yearly, /RRULE:FREQ=YEARLY\r\n/);
+  assert.match(make('weekly', '2026-12-01'), /RRULE:FREQ=WEEKLY/);
+  assert.doesNotMatch(make('none', '2026-12-28'), /RRULE/);
+  assert.equal(make('yearly', '2024-02-29').match(/BEGIN:VEVENT/g).length, 10);
+});
