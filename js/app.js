@@ -232,6 +232,7 @@ async function sync() {
   }
   syncing = false;
   if (!$('editor').open && !(view === 'settings' && document.activeElement?.tagName === 'INPUT')) render();
+  if (view === 'settings') $('sync-status').textContent = lastSync;
   if (syncAgain) { syncAgain = false; sync(); return; }
   if (announce) { announce = false; toast(lastSync); }
 }
