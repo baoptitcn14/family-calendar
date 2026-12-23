@@ -144,6 +144,10 @@ function updateFields() {
   field('date').required = !lunar;
   $('f-lunar').hidden = !lunar;
   $('f-lunar-month').hidden = repeat !== 'lunar-yearly';
+  const allDay = field('allday').checked;
+  $('f-time').hidden = allDay;
+  field('time').required = !allDay;
+  if (!allDay && !field('time').value) field('time').value = '09:00';
   const date = field('date').value;
   $('lunar-hint').textContent = !lunar && date ? `Tức ngày ${lunarLabel(date)}` : '';
   $('shared-hint').textContent = field('shared').checked
@@ -162,6 +166,7 @@ function openEditor(ev) {
   field('lunarDay').value = ev?.lunarDay ?? lunar.day;
   field('lunarMonth').value = ev?.lunarMonth ?? lunar.month;
   field('time').value = ev?.time ?? '';
+  field('allday').checked = !ev?.time;
   field('remind').value = ev ? String(ev.remind ?? '') : '1440';
   field('note').value = ev?.note ?? '';
   field('shared').checked = ev ? ev.visibility === 'public' : true;
@@ -170,6 +175,7 @@ function openEditor(ev) {
   $('export').hidden = !ev;
   updateFields();
   $('editor').showModal();
+  form.scrollTop = 0;
 }
 
 function commit(next) {
@@ -192,7 +198,7 @@ form.addEventListener('submit', (e) => {
     date: lunar ? null : field('date').value,
     lunarDay: lunar ? Number(field('lunarDay').value) : null,
     lunarMonth: repeat === 'lunar-yearly' ? Number(field('lunarMonth').value) : null,
-    time: field('time').value,
+    time: field('allday').checked ? '' : field('time').value,
     remind: field('remind').value === '' ? null : Number(field('remind').value),
     note: field('note').value.trim(),
     visibility: field('shared').checked ? 'public' : 'private',

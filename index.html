@@ -71,7 +71,11 @@
 
   <dialog id="editor">
     <form id="form">
-      <h2 id="form-title">Sự kiện mới</h2>
+      <header class="sheet-head">
+        <button type="button" id="cancel">Hủy</button>
+        <h2 id="form-title">Sự kiện mới</h2>
+        <button type="submit" class="primary">Lưu</button>
+      </header>
       <label>Tên sự kiện <input name="title" required maxlength="100"></label>
       <label>Lặp lại <select name="repeat"></select></label>
       <label id="f-date">Ngày (dương lịch) <input type="date" name="date" min="1900-01-01" max="2099-12-31"></label>
@@ -80,20 +84,16 @@
         <label>Ngày âm <select name="lunarDay"></select></label>
         <label id="f-lunar-month">Tháng âm <select name="lunarMonth"></select></label>
       </div>
+      <label class="switch"><input type="checkbox" name="allday" checked> <span>Cả ngày</span></label>
       <div class="row">
-        <label>Giờ (để trống = cả ngày) <input type="time" name="time"></label>
+        <label id="f-time">Giờ <input type="time" name="time"></label>
         <label>Nhắc <select name="remind"></select></label>
       </div>
       <label>Ghi chú <textarea name="note" rows="2" maxlength="500"></textarea></label>
       <label class="switch"><input type="checkbox" name="shared" checked> <span>Cả nhà cùng thấy<small id="shared-hint"></small></span></label>
       <p id="author" class="hint"></p>
-      <div class="actions">
-        <button type="button" id="delete" class="danger">Xóa</button>
-        <span></span>
-        <button type="button" id="cancel">Hủy</button>
-        <button type="submit" class="primary">Lưu</button>
-      </div>
-      <button type="button" id="export">Thêm vào lịch điện thoại</button>
+      <button type="button" id="export" class="wide">Thêm vào lịch điện thoại</button>
+      <button type="button" id="delete" class="wide danger">Xóa sự kiện</button>
     </form>
   </dialog>
 
