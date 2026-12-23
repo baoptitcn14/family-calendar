@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'">
+  <meta name="theme-color" content="#b3261e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lịch nhà">
+  <title>Lịch gia đình</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="prev" type="button" aria-label="Tháng trước">‹</button>
+    <button id="title" type="button" title="Về hôm nay"></button>
+    <button id="next" type="button" aria-label="Tháng sau">›</button>
+  </header>
+
+  <main>
+    <section id="view-month">
+      <div class="weekdays" aria-hidden="true">
+        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+      </div>
+      <div id="grid" class="grid"></div>
+      <h2 id="day-title"></h2>
+      <ul id="day-list" class="list"></ul>
+    </section>
+
+    <section id="view-upcoming" hidden>
+      <ul id="upcoming-list" class="list"></ul>
+    </section>
+
+    <section id="view-settings" class="settings" hidden>
+      <h2>Bạn là ai?</h2>
+      <label>Tên hiển thị <input id="name" maxlength="30" placeholder="Ví dụ: Mẹ"></label>
+
+      <h2>Lịch chung cả nhà</h2>
+      <p id="sync-status" class="hint"></p>
+      <label>Dán link mời <input id="invite" autocomplete="off" placeholder="Link người nhà gửi cho bạn"></label>
+      <button id="join" type="button">Tham gia</button>
+      <details>
+        <summary>Thiết lập lần đầu (người quản lý)</summary>
+        <label>Đường dẫn Apps Script <input id="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label>Mã gia đình <input id="code" autocomplete="off"></label>
+        <button id="save-sync" type="button">Lưu và đồng bộ</button>
+        <button id="copy-invite" type="button">Sao chép link mời</button>
+      </details>
+      <button id="sync-now" type="button">Đồng bộ ngay</button>
+
+      <h2>Nhắc lịch</h2>
+      <p class="hint">App chỉ tự nhắc được khi đang mở. Muốn được nhắc cả khi đã đóng app, mở sự kiện rồi chọn “Thêm vào lịch điện thoại”.</p>
+      <button id="notify" type="button">Bật thông báo</button>
+
+      <h2>Cài lên màn hình chính</h2>
+      <p class="hint">iPhone: mở bằng Safari, bấm Chia sẻ → Thêm vào MH chính. Android: mở bằng Chrome, bấm ⋮ → Thêm vào màn hình chính. Cài xong, mở app từ màn hình chính rồi mới dán link mời.</p>
+    </section>
+  </main>
+
+  <button id="add" class="fab" type="button" aria-label="Thêm sự kiện">+</button>
+
+  <nav class="tabs">
+    <button type="button" data-view="month" aria-current="page">Lịch</button>
+    <button type="button" data-view="upcoming">Sắp tới</button>
+    <button type="button" data-view="settings">Cài đặt</button>
+  </nav>
+
+  <dialog id="editor">
+    <form id="form">
+      <h2 id="form-title">Sự kiện mới</h2>
+      <label>Tên sự kiện <input name="title" required maxlength="100"></label>
+      <label>Lặp lại <select name="repeat"></select></label>
+      <label id="f-date">Ngày (dương lịch) <input type="date" name="date" min="1900-01-01" max="2099-12-31"></label>
+      <p id="lunar-hint" class="hint"></p>
+      <div id="f-lunar" class="row">
+        <label>Ngày âm <select name="lunarDay"></select></label>
+        <label id="f-lunar-month">Tháng âm <select name="lunarMonth"></select></label>
+      </div>
+      <div class="row">
+        <label>Giờ (để trống = cả ngày) <input type="time" name="time"></label>
+        <label>Nhắc <select name="remind"></select></label>
+      </div>
+      <label>Ghi chú <textarea name="note" rows="2" maxlength="500"></textarea></label>
+      <label class="switch"><input type="checkbox" name="shared" checked> <span>Cả nhà cùng thấy<small id="shared-hint"></small></span></label>
+      <p id="author" class="hint"></p>
+      <div class="actions">
+        <button type="button" id="delete" class="danger">Xóa</button>
+        <span></span>
+        <button type="button" id="cancel">Hủy</button>
+        <button type="submit" class="primary">Lưu</button>
+      </div>
+      <button type="button" id="export">Thêm vào lịch điện thoại</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
