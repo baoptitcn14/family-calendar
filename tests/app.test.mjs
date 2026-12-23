@@ -119,3 +119,21 @@ test('máy chủ Apps Script: kiểm tra mã, bản sửa sau cùng thắng, kh�
   assert.equal(gone.events[0].title, undefined);
   assert.equal(rows.length, 1);
 });
+
+test('setup tạo mã gia đình một lần rồi giữ nguyên', () => {
+  const saved = {};
+  const context = {
+    SpreadsheetApp: { getActiveSpreadsheet() {} },
+    PropertiesService: { getScriptProperties: () => ({
+      getProperty: (k) => saved[k], setProperty: (k, v) => { saved[k] = v; },
+    }) },
+    Utilities: { getUuid: () => crypto.randomUUID() },
+    Logger: { log() {} },
+  };
+  vm.runInNewContext(readFileSync(new URL('../server/Code.gs', import.meta.url), 'utf8'), context);
+  context.setup();
+  const first = saved.FAMILY_CODE;
+  context.setup();
+  assert.equal(first.length, 20);
+  assert.equal(saved.FAMILY_CODE, first);
+});

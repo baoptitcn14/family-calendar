@@ -23,6 +23,18 @@ function clean(item) {
   return JSON.stringify(out).length <= 4000 ? out : null;
 }
 
+// Chạy một lần trong trình soạn Apps Script: cấp quyền cho script và tạo mã gia đình.
+function setup() {
+  SpreadsheetApp.getActiveSpreadsheet();
+  var props = PropertiesService.getScriptProperties();
+  var code = props.getProperty('FAMILY_CODE');
+  if (!code) {
+    code = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+    props.setProperty('FAMILY_CODE', code);
+  }
+  Logger.log('Mã gia đình: ' + code);
+}
+
 function doPost(e) {
   var body;
   try {

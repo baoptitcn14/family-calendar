@@ -12,24 +12,21 @@ Web app (PWA) chạy trên iPhone và Android, không qua App Store hay CH Play.
 
 ## Cài đặt (người quản lý làm một lần)
 
-### 1. Đưa app lên mạng bằng GitHub Pages
+### 1. Địa chỉ app
 
-Với gói GitHub Free, Pages chỉ dùng được cho repo **public**. Khi đó ai cũng xem được mã nguồn, nhưng không xem được lịch của gia đình vì dữ liệu không nằm trong repo. Đừng đưa mã gia đình, đường dẫn Apps Script hay link mời vào repo.
+App được đăng bằng GitHub Pages từ nhánh `main`: <https://baoptitcn14.github.io/family-calendar/>
 
-1. Settings → General → Danger Zone → Change visibility → Public (bỏ qua nếu bạn có GitHub Pro).
-2. Settings → Pages → Source: *Deploy from a branch* → `main`, thư mục `/ (root)` → Save.
-3. Đợi vài phút, app ở địa chỉ `https://<tên-tài-khoản>.github.io/family-calendar/`.
+Repo là public nên ai cũng xem được mã nguồn, nhưng lịch của gia đình không nằm trong repo. Đừng đưa mã gia đình, đường dẫn Apps Script hay link mời vào đây.
 
 ### 2. Tạo nơi lưu lịch chung bằng Google Sheet (dùng tài khoản Google đang có)
 
-1. Tạo một Google Sheet mới. **Không chia sẻ** Sheet này cho ai.
-2. Extensions → Apps Script. Xóa nội dung có sẵn, dán toàn bộ [`server/Code.gs`](server/Code.gs), rồi Save.
-3. Project Settings → Script Properties → thêm `FAMILY_CODE`, giá trị là một chuỗi dài khó đoán (từ 16 ký tự).
+1. Mở <https://sheets.new> để tạo Sheet mới. **Không chia sẻ** Sheet này cho ai.
+2. Extensions (Tiện ích mở rộng) → Apps Script. Xóa nội dung có sẵn, dán toàn bộ [`server/Code.gs`](server/Code.gs), rồi Save.
+3. Chọn hàm **setup** ở thanh trên, bấm **Run** và cấp quyền. Nếu hiện cảnh báo "unverified app" (đây là script của chính bạn), chọn Advanced để tiếp tục. Ghi lại **mã gia đình** hiện ở Execution log.
 4. Deploy → New deployment → loại **Web app** → *Execute as*: **Me**, *Who has access*: **Anyone** → Deploy.
-5. Google sẽ hỏi cấp quyền cho script của chính bạn. Nếu hiện cảnh báo "unverified app", chọn Advanced để tiếp tục.
-6. Sao chép đường dẫn Web app (kết thúc bằng `/exec`).
+5. Sao chép đường dẫn Web app (kết thúc bằng `/exec`).
 
-"Anyone" nghĩa là app gọi được đường dẫn mà không cần đăng nhập Google. Script vẫn từ chối mọi yêu cầu không đúng mã gia đình.
+"Anyone" nghĩa là app gọi được đường dẫn mà không cần đăng nhập Google. Script vẫn từ chối mọi yêu cầu không đúng mã gia đình. Muốn đổi mã: Project Settings → Script Properties → `FAMILY_CODE`.
 
 ### 3. Mời người nhà
 
