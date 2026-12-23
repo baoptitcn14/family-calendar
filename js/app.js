@@ -249,6 +249,7 @@ function syncNow() {
 function connect(url, code) {
   if (!isValidUrl(url) || !code) return toast('Đường dẫn hoặc mã gia đình chưa đúng.');
   settings = { ...settings, url, code };
+  $('invite-out-label').hidden = true;
   saveSettings(settings);
   return syncNow();
 }
@@ -267,11 +268,15 @@ $('sync-now').onclick = () => (settings.url ? syncNow() : toast('Chưa kết n�
 $('copy-invite').onclick = async () => {
   if (!settings.url) return toast('Hãy lưu đường dẫn và mã gia đình trước.');
   const link = makeInvite(location.href, settings);
+  // Luôn hiện link: có trình duyệt không cho tự sao chép.
+  $('invite-out').value = link;
+  $('invite-out-label').hidden = false;
+  $('invite-out').select();
   try {
     await navigator.clipboard.writeText(link);
-    toast('Đã sao chép. Chỉ gửi cho người trong nhà.');
+    toast('Đã sao chép. Nếu dán ra không phải link, hãy chép từ ô bên dưới nút.');
   } catch {
-    prompt('Sao chép link này:', link);
+    toast('Máy không cho tự sao chép. Hãy chép link trong ô bên dưới nút.');
   }
   return null;
 };
