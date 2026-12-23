@@ -137,3 +137,15 @@ test('setup tạo mã gia đình một lần rồi giữ nguyên', () => {
   assert.equal(first.length, 20);
   assert.equal(saved.FAMILY_CODE, first);
 });
+
+test('doiMa thay mã cũ bằng mã dài mới', () => {
+  const saved = { FAMILY_CODE: 'ngan' };
+  const context = {
+    PropertiesService: { getScriptProperties: () => ({ setProperty: (k, v) => { saved[k] = v; } }) },
+    Utilities: { getUuid: () => crypto.randomUUID() },
+    Logger: { log() {} },
+  };
+  vm.runInNewContext(readFileSync(new URL('../server/Code.gs', import.meta.url), 'utf8'), context);
+  context.doiMa();
+  assert.match(saved.FAMILY_CODE, /^[0-9a-f]{20}$/);
+});

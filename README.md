@@ -26,7 +26,7 @@ Repo là public nên ai cũng xem được mã nguồn, nhưng lịch của gia 
 4. Deploy → New deployment → loại **Web app** → *Execute as*: **Me**, *Who has access*: **Anyone** → Deploy.
 5. Sao chép đường dẫn Web app (kết thúc bằng `/exec`).
 
-"Anyone" nghĩa là app gọi được đường dẫn mà không cần đăng nhập Google. Script vẫn từ chối mọi yêu cầu không đúng mã gia đình. Muốn đổi mã: Project Settings → Script Properties → `FAMILY_CODE`.
+"Anyone" nghĩa là app gọi được đường dẫn mà không cần đăng nhập Google. Script vẫn từ chối mọi yêu cầu không đúng mã gia đình. Muốn đổi mã (khi mã quá ngắn hoặc link mời bị lộ): chạy hàm `doiMa`, rồi nhập mã mới vào app. Không cần triển khai lại.
 
 ### 3. Mời người nhà
 
@@ -40,7 +40,7 @@ Repo là public nên ai cũng xem được mã nguồn, nhưng lịch của gia 
 
 ## Giới hạn và quyền riêng tư
 
-- Không có tài khoản, nên **ai có link mời đều xem, sửa, xóa được** sự kiện chung. Nếu lộ link, đổi `FAMILY_CODE` rồi gửi link mới.
+- Không có tài khoản, nên **ai có link mời đều xem, sửa, xóa được** sự kiện chung. Nếu lộ link, chạy `doiMa` rồi gửi link mới.
 - Sự kiện riêng tư không được gửi đi và không được sao lưu: xóa app hoặc xóa dữ liệu trình duyệt là mất.
 - Đổi một sự kiện từ chung sang riêng thì nó biến mất khỏi máy người khác sau lần đồng bộ kế tiếp. Lịch sử phiên bản của Google Sheet vẫn có thể còn bản cũ.
 - Hai người sửa cùng một sự kiện thì bản sửa sau cùng được giữ.

@@ -35,6 +35,13 @@ function setup() {
   Logger.log('Mã gia đình: ' + code);
 }
 
+// Đổi mã gia đình: tạo mã ngẫu nhiên mới, mã cũ hết hiệu lực ngay. Sau đó gửi link mời mới.
+function doiMa() {
+  var code = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+  PropertiesService.getScriptProperties().setProperty('FAMILY_CODE', code);
+  Logger.log('Mã gia đình mới: ' + code);
+}
+
 function doPost(e) {
   var body;
   try {
